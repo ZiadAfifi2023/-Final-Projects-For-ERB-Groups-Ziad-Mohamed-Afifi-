@@ -1,4 +1,4 @@
-# -Final-Projects-For-ERB-Groups-Ziad-Mohamed-Afifi-
+# Final-Projects-For-ERB-Groups-Ziad-Mohamed-Afifi
 Management &amp; ERP - Odoo Application Consultant
 الفكرة المختارة: RASEED | رصيد
 Startup Concept
