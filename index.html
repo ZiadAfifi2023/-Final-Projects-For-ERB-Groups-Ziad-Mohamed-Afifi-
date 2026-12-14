@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RASEED | بوابة الإدارة المالية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-brand">
+      <img src="raseed-logo-lockup.png" alt="RASEED">
+      <p>ثقة مالية، قرارات أوضح.</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="active" data-auth-tab="login">تسجيل الدخول</button>
+        <button data-auth-tab="register">إنشاء حساب</button>
+      </div>
+      <form id="loginForm" class="auth-form active">
+        <div class="auth-heading"><p>مرحبًا بعودتك</p><h1>تسجيل الدخول</h1></div>
+        <label>البريد الإلكتروني<input type="email" id="loginEmail" value="youssef@raseed.com" required></label>
+        <label>كلمة المرور<div class="password-field"><input type="password" id="loginPassword" value="Raseed@123" required><button type="button" data-toggle-password="loginPassword">عرض</button></div></label>
+        <div class="auth-options"><label class="check"><input type="checkbox" checked><span>تذكرني</span></label><button type="button" class="link-btn">نسيت كلمة المرور؟</button></div>
+        <button class="auth-submit" type="submit">تسجيل الدخول</button>
+        <p class="auth-error" id="loginError"></p>
+      </form>
+      <form id="registerForm" class="auth-form">
+        <div class="auth-heading"><p>ابدأ رحلتك المالية</p><h1>إنشاء حساب جديد</h1></div>
+        <label>الاسم الكامل<input type="text" id="registerName" required placeholder="الاسم الكامل"></label>
+        <label>البريد الإلكتروني<input type="email" id="registerEmail" required placeholder="name@company.com"></label>
+        <label>الشركة<input type="text" id="registerCompany" placeholder="اسم الشركة"></label>
+        <label>كلمة المرور<div class="password-field"><input type="password" id="registerPassword" minlength="8" required placeholder="8 أحرف على الأقل"><button type="button" data-toggle-password="registerPassword">عرض</button></div></label>
+        <button class="auth-submit" type="submit">إنشاء الحساب</button>
+        <p class="auth-error" id="registerError"></p>
+      </form>
+    </div>
+  </section>
+
+  <aside class="sidebar portal-shell" id="sidebar">
+    <div class="brand">
+      <img src="raseed-logo-lockup.png" alt="RASEED">
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-view="overview"><span>⌂</span>نظرة عامة</button>
+      <button class="nav-item" data-view="transactions"><span>⇄</span>الحركات المالية</button>
+      <button class="nav-item" data-view="portfolio"><span>◫</span>محفظة المستثمرين</button>
+      <button class="nav-item" data-view="reports"><span>▧</span>التقارير والتحليلات</button>
+      <button class="nav-item" data-view="customers"><span>◎</span>إدارة العملاء</button>
+      <button class="nav-item" data-view="admin"><span>♙</span>ADMIN · حسابات الموظفين</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="nav-item" data-view="settings"><span>⚙</span>الإعدادات</button>
+      <button class="profile" data-view-link="settings">
+        <span class="avatar">ي</span>
+        <span class="profile-copy"><strong>يوسف أحمد</strong><small>مدير النظام</small></span>
+        <span class="chevron">⌄</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main portal-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <div class="search"><span>⌕</span><input id="globalSearch" placeholder="بحث شامل في النظام..." /></div>
+      <div class="top-actions">
+        <button class="icon-btn notification" id="notificationBtn" aria-label="الإشعارات">♧<i></i></button>
+        <button class="primary-btn" data-action="create"><span>＋</span>إضافة جديدة</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="view active" id="overview">
+        <div class="page-heading">
+          <div><p class="eyebrow">الاثنين، 14 ديسمبر 2026</p><h1>صباح الخير، يوسف 👋</h1></div>
+          <button class="period-btn">هذا الشهر⌄</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card hero-stat">
+            <div class="stat-label"><span>إجمالي الأصول</span><em>↗ 8.4%</em></div>
+            <strong>1,284,500 <small>ج.م</small></strong>
+            <div class="sparkline"><svg viewBox="0 0 280 76" preserveAspectRatio="none"><defs><linearGradient id="spark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70dcad" stop-opacity=".35"/><stop offset="1" stop-color="#70dcad" stop-opacity="0"/></linearGradient></defs><path d="M0 60 C30 57 38 47 63 49 C89 52 100 28 126 34 C150 40 163 20 186 23 C214 26 228 10 250 14 C264 16 274 7 280 5 L280 76 L0 76Z" fill="url(#spark)"/><path d="M0 60 C30 57 38 47 63 49 C89 52 100 28 126 34 C150 40 163 20 186 23 C214 26 228 10 250 14 C264 16 274 7 280 5" fill="none" stroke="#70dcad" stroke-width="3"/></svg></div>
+          </article>
+          <article class="stat-card"><div class="stat-label"><span>صافي التدفقات</span><em class="positive">↗ 12.1%</em></div><strong>84,320 <small>ج.م</small></strong><p>خلال الشهر الحالي</p></article>
+          <article class="stat-card"><div class="stat-label"><span>إجمالي المصروفات</span><em class="negative">↘ 3.2%</em></div><strong>42,890 <small>ج.م</small></strong><p>من 12 تصنيفًا نشطًا</p></article>
+          <article class="stat-card"><div class="stat-label"><span>العائد التراكمي</span><em class="positive">↗ 6.7%</em></div><strong>156,800 <small>ج.م</small></strong><p>منذ بداية العام</p></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel chart-panel">
+            <div class="panel-head"><div><p>تحليل التدفقات</p><h3>الدخل والمصروفات</h3></div><div class="legend"><span><i class="dot-green"></i>الدخل</span><span><i class="dot-coral"></i>المصروفات</span></div></div>
+            <div class="bar-chart">
+              <div class="axis"><span>100K</span><span>75K</span><span>50K</span><span>25K</span><span>0</span></div>
+              <div class="bars">
+                <div class="bar-group"><b class="income" style="height:76%"></b><b class="expense" style="height:42%"></b><small>يناير</small></div>
+                <div class="bar-group"><b class="income" style="height:64%"></b><b class="expense" style="height:38%"></b><small>فبراير</small></div>
+                <div class="bar-group"><b class="income" style="height:82%"></b><b class="expense" style="height:48%"></b><small>مارس</small></div>
+                <div class="bar-group"><b class="income" style="height:70%"></b><b class="expense" style="height:52%"></b><small>أبريل</small></div>
+                <div class="bar-group"><b class="income" style="height:88%"></b><b class="expense" style="height:44%"></b><small>مايو</small></div>
+                <div class="bar-group"><b class="income" style="height:92%"></b><b class="expense" style="height:46%"></b><small>يونيو</small></div>
+              </div>
+            </div>
+          </article>
+          <article class="panel allocation-panel">
+            <div class="panel-head"><div><p>توزيع المحفظة</p><h3>توزيع الأصول</h3></div><button class="dots">•••</button></div>
+            <div class="donut"><div><strong>1.28م</strong><small>إجمالي الأصول</small></div></div>
+            <div class="allocation-list"><div><span><i class="dot-green"></i>أسهم</span><strong>42%</strong></div><div><span><i class="dot-blue"></i>سندات</span><strong>28%</strong></div><div><span><i class="dot-amber"></i>صناديق</span><strong>18%</strong></div><div><span><i class="dot-coral"></i>نقد</span><strong>12%</strong></div></div>
+          </article>
+        </div>
+
+        <article class="panel table-panel">
+          <div class="panel-head"><div><p>آخر الأنشطة</p><h3>أحدث الحركات</h3></div><button class="text-btn" data-view-link="transactions">عرض الكل ←</button></div>
+          <div class="table-wrap"><table><thead><tr><th>البيان</th><th>التصنيف</th><th>التاريخ</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody id="recentTransactions"></tbody></table></div>
+        </article>
+      </div>
+
+      <div class="view" id="transactions">
+        <div class="page-heading"><div><p class="eyebrow">إدارة التدفقات المالية</p><h1>الحركات المالية</h1></div><button class="primary-btn" data-action="create"><span>＋</span>حركة جديدة</button></div>
+        <div class="filter-bar"><div class="search"><span>⌕</span><input id="transactionSearch" placeholder="ابحث في الحركات..." /></div><button class="period-btn">كل التصنيفات⌄</button><button class="period-btn">آخر 30 يومًا⌄</button></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>البيان</th><th>التصنيف</th><th>التاريخ</th><th>الحالة</th><th>المبلغ</th><th></th></tr></thead><tbody id="allTransactions"></tbody></table></div></article>
+      </div>
+
+      <div class="view" id="portfolio">
+        <div class="page-heading"><div><p class="eyebrow">متابعة الأداء والاستثمارات</p><h1>محفظة المستثمرين</h1></div><button class="primary-btn" data-action="asset"><span>＋</span>إضافة أصل</button></div>
+        <div class="asset-grid">
+          <article class="asset-card"><span class="asset-icon green-bg">EGX</span><div><p>البورصة المصرية</p><strong>542,300 ج.م</strong><small>↗ 7.8%</small></div></article>
+          <article class="asset-card"><span class="asset-icon blue-bg">TB</span><div><p>السندات الحكومية</p><strong>358,900 ج.م</strong><small>↗ 4.2%</small></div></article>
+          <article class="asset-card"><span class="asset-icon amber-bg">MF</span><div><p>الصناديق الاستثمارية</p><strong>231,100 ج.م</strong><small>↗ 5.6%</small></div></article>
+        </div>
+        <article class="panel portfolio-panel"><div class="panel-head"><div><p>الأداء خلال العام</p><h3>قيمة المحفظة</h3></div><div class="legend"><span><i class="dot-green"></i>قيمة المحفظة</span></div></div><div class="line-chart"><svg viewBox="0 0 900 270" preserveAspectRatio="none"><defs><linearGradient id="lineArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12b886" stop-opacity=".25"/><stop offset="1" stop-color="#12b886" stop-opacity="0"/></linearGradient></defs><g class="grid"><line x1="0" y1="50" x2="900" y2="50"/><line x1="0" y1="110" x2="900" y2="110"/><line x1="0" y1="170" x2="900" y2="170"/><line x1="0" y1="230" x2="900" y2="230"/></g><path d="M0 220 C80 210 115 195 180 202 C250 210 278 170 350 178 C430 188 470 132 540 145 C610 158 650 105 720 112 C790 118 830 72 900 54 L900 270 L0 270Z" fill="url(#lineArea)"/><path d="M0 220 C80 210 115 195 180 202 C250 210 278 170 350 178 C430 188 470 132 540 145 C610 158 650 105 720 112 C790 118 830 72 900 54" fill="none" stroke="#12b886" stroke-width="4"/></svg></div></article>
+      </div>
+
+      <div class="view" id="reports">
+        <div class="page-heading"><div><p class="eyebrow">تحليلات ومخرجات قابلة للتنزيل</p><h1>التقارير والتحليلات</h1></div><button class="primary-btn" data-action="report"><span>＋</span>إنشاء تقرير</button></div>
+        <div class="cards-grid">
+          <article class="document-card"><span class="document-icon">▥</span><div><p>تقرير التدفقات النقدية</p><small>آخر تحديث: اليوم، 9:30 ص</small></div><button class="download-btn" data-report="تقرير التدفقات النقدية">تحميل</button></article>
+          <article class="document-card"><span class="document-icon coral-bg">◷</span><div><p>تقرير المصروفات الشهرية</p><small>آخر تحديث: أمس، 4:15 م</small></div><button class="download-btn" data-report="تقرير المصروفات الشهرية">تحميل</button></article>
+          <article class="document-card"><span class="document-icon blue-bg">▦</span><div><p>تقرير أداء المحفظة</p><small>آخر تحديث: 10 ديسمبر</small></div><button class="download-btn" data-report="تقرير أداء المحفظة">تحميل</button></article>
+          <article class="document-card"><span class="document-icon amber-bg">◫</span><div><p>ملخص الضرائب السنوي</p><small>آخر تحديث: 1 ديسمبر</small></div><button class="download-btn" data-report="ملخص الضرائب السنوي">تحميل</button></article>
+        </div>
+      </div>
+
+      <div class="view" id="customers">
+        <div class="page-heading"><div><p class="eyebrow">قائمة العملاء والعلاقات الاستثمارية</p><h1>إدارة العملاء</h1></div><button class="primary-btn" data-action="customer"><span>＋</span>عميل جديد</button></div>
+        <div class="summary-row"><article><span>إجمالي العملاء</span><strong id="customerCount">248</strong></article><article><span>عملاء نشطون</span><strong>219</strong></article><article><span>إجمالي الاستثمارات</span><strong>3.42م ج.م</strong></article></div>
+        <article class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>العميل</th><th>النوع</th><th>قيمة المحفظة</th><th>آخر نشاط</th><th>الحالة</th></tr></thead><tbody id="customerRows"></tbody></table></div></article>
+      </div>
+
+      <div class="view" id="admin">
+        <div class="page-heading"><div><p class="eyebrow">إدارة فريق العمل على حساب العميل</p><h1>ADMIN · حسابات الموظفين</h1></div><button class="primary-btn" data-action="staff"><span>＋</span>إضافة موظف</button></div>
+        <div class="summary-row"><article><span>إجمالي حسابات الفريق</span><strong id="staffCount">0</strong></article><article><span>حسابات نشطة</span><strong id="activeStaffCount">0</strong></article><article><span>حسابات موقوفة</span><strong id="suspendedStaffCount">0</strong></article></div>
+        <div class="credential-note hidden" id="staffCredential"></div>
+        <article class="panel table-panel"><div class="panel-head"><div><p>الوصول إلى بيانات حساب العميل</p><h3>فريق الحساب</h3></div></div><div class="table-wrap"><table><thead><tr><th>الموظف</th><th>البريد الإلكتروني</th><th>الصلاحية</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="userRows"></tbody></table></div></article>
+        <p class="admin-help">كل موظف يستخدم بريده وكلمة مروره الخاصة. البيانات تظل ضمن مساحة حساب العميل، ويمكن إيقاف الوصول في أي وقت.</p>
+      </div>
+
+      <div class="view" id="settings">
+        <div class="page-heading"><div><p class="eyebrow">إدارة معلومات الحساب والأمان</p><h1>إعدادات الحساب</h1></div></div>
+        <div class="settings-layout">
+          <aside class="settings-menu">
+            <button class="active">الملف الشخصي</button>
+            <button>الأمان وكلمة المرور</button>
+            <button>تنبيهات الحساب</button>
+            <button>الفواتير والاشتراك</button>
+          </aside>
+          <section class="settings-content">
+            <article class="panel settings-card">
+              <div class="panel-head"><div><p>المعلومات الأساسية</p><h3>الملف الشخصي</h3></div></div>
+              <form id="accountForm" class="settings-form">
+                <div class="account-avatar-row">
+                  <span class="account-avatar" id="accountAvatar">ي</span>
+                  <div><strong>صورة الحساب</strong><small>PNG أو JPG بحجم أقل من 2 ميجابايت</small></div>
+                  <button type="button" class="period-btn">تغيير الصورة</button>
+                </div>
+                <div class="form-grid">
+                  <label>الاسم الكامل<input id="accountName" required></label>
+                  <label>البريد الإلكتروني<input id="accountEmail" type="email" disabled></label>
+                  <label>رقم الهاتف<input id="accountPhone"></label>
+                  <label>اسم الشركة<input id="accountCompany"></label>
+                </div>
+                <div class="settings-actions"><button type="submit" class="primary-btn">حفظ التغييرات</button></div>
+              </form>
+            </article>
+            <article class="panel settings-card">
+              <div class="panel-head"><div><p>حماية تسجيل الدخول</p><h3>تغيير كلمة المرور</h3></div></div>
+              <form id="passwordForm" class="settings-form">
+                <div class="form-grid">
+                  <label>كلمة المرور الجديدة<div class="password-field"><input id="accountPassword" type="password" minlength="8" required><button type="button" data-toggle-password="accountPassword">عرض</button></div></label>
+                  <label>تأكيد كلمة المرور الجديدة<div class="password-field"><input id="accountPasswordConfirm" type="password" minlength="8" required><button type="button" data-toggle-password="accountPasswordConfirm">عرض</button></div></label>
+                </div>
+                <div class="settings-actions"><button type="submit" class="period-btn">تحديث كلمة المرور</button></div>
+              </form>
+            </article>
+            <article class="panel logout-card">
+              <div><strong>تسجيل الخروج</strong><p>إنهاء الجلسة الحالية والعودة إلى صفحة الدخول.</p></div>
+              <button id="logoutBtn" class="danger-btn">تسجيل الخروج</button>
+            </article>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head"><div><p id="drawerEyebrow">بيان مالي جديد</p><h2 id="drawerTitle">إضافة حركة</h2></div><button class="icon-btn" id="closeDrawer">×</button></div>
+    <form id="entryForm">
+      <div id="formFields"></div>
+      <button class="submit-btn" type="submit">حفظ</button>
+    </form>
+  </aside>
+  <div class="toast" id="toast"><span>✓</span><p id="toastText">تمت العملية بنجاح</p></div>
+  <script src="app.js"></script>
+</body>
+</html>
